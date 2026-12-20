@@ -1,0 +1,7 @@
+id,part,quantity,status,line_min_eur,line_max_eur,host_interface,acceptance
+001,Waveshare 7.9 inch 1280x400,1,ordered,112.36,112.36,HDMI and USB touch,Verify mode orientation and four corners plus center
+002,Elecrow CrowPanel ESP32 1.28 inch,2,ordered,89.74,89.74,transport unresolved,Identify each dial and prove visible face and input cut on reconnect
+003,Radxa Dragon Q6A QCS6490 8 GB,1,ordered,178.27,178.27,host,Verify SPI NOR UEFI firmware display USB power and cooling
+004,Sipeed 6+1 array,1,selected,16.69,16.69,USB audio,Enumerate channels and verify installed port geometry
+005,RTL-SDR,1,proposed,30.00,45.00,USB IQ and antenna,Verify FM and driver ownership during concurrent USB load
+006,Existing FlexRay gateway,1,existing,,,host transport unresolved,Prove authorized KUKSA reads and zero outbound control writes

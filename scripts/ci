@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Check historical DEV §03 line totals, including the pair of dials."""
+import csv
+from decimal import Decimal
+from pathlib import Path
+
+with (Path(__file__).resolve().parents[1] / 'bom/prototype.csv').open() as source:
+    rows = list(csv.DictReader(source))
+if [r['id'] for r in rows] != [f'{i:03}' for i in range(1, 7)]:
+    raise SystemExit('Missing or duplicated DEV row')
+for row in rows:
+    if not row['acceptance'] or not row['host_interface'] or int(row['quantity']) < 1:
+        raise SystemExit(f'Incomplete row {row}')
+if rows[1]['quantity'] != '2':
+    raise SystemExit('Expected two dials')
+def total(items, column):
+    return sum(Decimal(r[column]) for r in items)
+core = [r for r in rows if r['status'] != 'existing']
+ordered = [r for r in core if r['status'] == 'ordered']
+totals = (total(ordered, 'line_min_eur'), total(core, 'line_min_eur'), total(core, 'line_max_eur'))
+if totals != tuple(map(Decimal, ('380.37', '427.06', '442.06'))):
+    raise SystemExit(f'Check historical DEV totals {totals}')
+print('DEV historical EUR line totals (ordered / low / high)', *totals)
